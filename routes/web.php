@@ -1,0 +1,41 @@
+<?php
+
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProductController;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/heloo', function () {
+    return "Hello Ini Laravel Caca";
+});
+
+Route::get('/club', function () {
+    return "Selamat Datang di Club 18+";
+})->middleware('cekusia');
+
+Route::get('/dashboard', function () {
+    return view('dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::get('/about', function () {
+    return view('about');
+})->middleware(['auth', 'verified'])->name('about');
+
+
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+    Route::get('/products', [ProductController::class, 'index'])->name('products.index');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::resource('products', ProductController::class);
+});
+
+
+require __DIR__.'/auth.php';
